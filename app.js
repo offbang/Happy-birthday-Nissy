@@ -283,15 +283,15 @@
   var player = (function () {
     // Track 0 is the default first song: baby.mp3
     var playlist = [
-      { title: 'Baby', src: './assets/music/baby.mp3' },
+      { title: 'Baby', src: './assets/music/baby.mp3' }, 
+       { title: 'Pink matter', src: './assets/music/pinkmatter.mp3' },
+ { title: 'Rude', src: './assets/music/rude.mp3' }, 
+ { title: 'Woman', src: './assets/music/woman.mp3' },
       { title: 'Garden', src: './assets/music/garden.mp3' },
       { title: 'Sure Thing', src: './assets/music/surething.mp3' },
       { title: 'Nights Like This', src: './assets/music/nightslikethis.mp3' },
       { title: 'Her', src: './assets/music/her.mp3' },
-      // NOTE: The asset is listed as "Dimension.mp3" (capital D). On a case-sensitive
-      // file system (Linux) rename it to "dimension.mp3" and update the line below
-      // to './assets/music/dimension.mp3' if the file arrives in lowercase.
-      { title: 'Dimension', src: './assets/music/Dimension.mp3' }
+      { title: 'Dimension', src: './assets/music/dimension.mp3' }
     ];
 
     var audio = $('#audio');
