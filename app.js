@@ -283,7 +283,7 @@
   var player = (function () {
     // Track 0 is the default first song: baby.mp3
     var playlist = [
-      { title: 'Baby Girl Its you Birthday', src: './assets/music/baby.mp3' },
+      { title: 'Baby Girl Its your Birthday', src: './assets/music/baby.mp3' },
         { title: 'Saturn', src: './assets/music/Saturn.mp3' },
   { title: 'Bloodstream', src: './assets/music/bloodstream.mp3' },
        { title: 'Pink matter', src: './assets/music/pinkmatter.mp3' },
