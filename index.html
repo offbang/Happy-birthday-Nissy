@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta name="description" content="A small birthday celebration with candles to blow out, letters to open, memories to replay and a little bee game.">
+  <title>Happy Birthday — A Little Celebration</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23FCEEF2'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23D97A93'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="page-birthday">
+
+  <a class="skip-link" href="#gifts">Skip to the gifts</a>
+
+  <!-- Falling lily sky overlay: above the page, below the player and modals -->
+  <div class="flower-sky" id="flowerSky" aria-hidden="true"></div>
+
+  <!-- Lightweight confetti canvas -->
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <main class="page" id="top">
+
+    <!-- ============================= HERO / CAKE GATE ============================= -->
+    <header class="hero">
+      <p class="eyebrow">A tiny celebration, just for you</p>
+      <h1 class="hero__title">Happy <span class="hero__title-accent">Birthday</span></h1>
+      <p class="hero__sub">Make a wish. Blow out the candles. Then open every little thing waiting below.</p>
+
+      <div class="cake-stage">
+        <button class="cake-btn" id="cakeBtn" type="button" aria-label="Blow out the birthday candles">
+          <svg class="cake" id="cake" viewBox="0 0 320 300" role="img" aria-label="A birthday cake with five candles">
+            <defs>
+              <radialGradient id="cakeHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF9F1C" stop-opacity="0.38"/>
+                <stop offset="55%" stop-color="#FFF3B0" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#FFF3B0" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- warm glow behind the flames -->
+            <ellipse class="cake-halo" cx="160" cy="86" rx="130" ry="70" fill="url(#cakeHalo)"/>
+
+            <!-- plate -->
+            <ellipse cx="160" cy="280" rx="132" ry="13" fill="#EADFD8"/>
+            <ellipse cx="160" cy="274" rx="132" ry="13" fill="#FFFDF9" stroke="#EADFD8" stroke-width="2"/>
+
+            <!-- bottom tier -->
+            <rect x="48" y="204" width="224" height="68" rx="14" fill="#FCEEF2" stroke="#EADFD8" stroke-width="2"/>
+            <!-- bottom frosting + drips -->
+            <rect x="46" y="194" width="228" height="22" rx="11" fill="#FFFDF9" stroke="#EADFD8" stroke-width="2"/>
+            <circle cx="70" cy="215" r="12" fill="#FFFDF9"/>
+            <circle cx="114" cy="215" r="16" fill="#FFFDF9"/>
+            <circle cx="166" cy="215" r="10" fill="#FFFDF9"/>
+            <circle cx="214" cy="215" r="15" fill="#FFFDF9"/>
+            <circle cx="252" cy="215" r="9" fill="#FFFDF9"/>
+
+            <!-- bottom tier sprinkles -->
+            <circle cx="78" cy="244" r="3" fill="#D97A93"/>
+            <circle cx="104" cy="256" r="2.6" fill="#6E8B74"/>
+            <circle cx="138" cy="242" r="3" fill="#FF9F1C"/>
+            <circle cx="172" cy="254" r="3" fill="#D97A93"/>
+            <circle cx="206" cy="242" r="2.6" fill="#6E8B74"/>
+            <circle cx="238" cy="256" r="3" fill="#FF9F1C"/>
+            <circle cx="256" cy="240" r="2.6" fill="#D97A93"/>
+
+            <!-- top tier -->
+            <rect x="92" y="140" width="136" height="66" rx="12" fill="#FCEEF2" stroke="#EADFD8" stroke-width="2"/>
+            <!-- top frosting + drips -->
+            <rect x="90" y="132" width="140" height="20" rx="10" fill="#FFFDF9" stroke="#EADFD8" stroke-width="2"/>
+            <circle cx="104" cy="151" r="10" fill="#FFFDF9"/>
+            <circle cx="132" cy="151" r="14" fill="#FFFDF9"/>
+            <circle cx="170" cy="151" r="9" fill="#FFFDF9"/>
+            <circle cx="200" cy="151" r="13" fill="#FFFDF9"/>
+            <circle cx="222" cy="151" r="8" fill="#FFFDF9"/>
+
+            <!-- top tier sprinkles -->
+            <circle cx="108" cy="172" r="2.6" fill="#D97A93"/>
+            <circle cx="130" cy="188" r="2.8" fill="#FF9F1C"/>
+            <circle cx="158" cy="174" r="2.6" fill="#6E8B74"/>
+            <circle cx="186" cy="190" r="2.8" fill="#D97A93"/>
+            <circle cx="210" cy="172" r="2.6" fill="#6E8B74"/>
+
+            <!-- candle 1 (rose) -->
+            <g class="candle" transform="translate(104 0)">
+              <rect x="-5" y="92" width="10" height="40" rx="3" fill="#D97A93"/>
+              <rect x="-5" y="100" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <rect x="-5" y="113" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <line x1="0" y1="93" x2="0" y2="85" stroke="#2D2623" stroke-width="2" stroke-linecap="round"/>
+              <g class="flame-wrap">
+                <g class="flame" style="animation-delay:-0.25s">
+                  <path d="M0 85 C -9 77 -9 65 0 55 C 9 65 9 77 0 85 Z" fill="#FF9F1C" opacity=".9"/>
+                  <path d="M0 85 C -4.5 79 -4.5 71 0 65 C 4.5 71 4.5 79 0 85 Z" fill="#FFF3B0"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- candle 2 (sage) -->
+            <g class="candle" transform="translate(132 0)">
+              <rect x="-5" y="92" width="10" height="40" rx="3" fill="#6E8B74"/>
+              <rect x="-5" y="100" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <rect x="-5" y="113" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <line x1="0" y1="93" x2="0" y2="85" stroke="#2D2623" stroke-width="2" stroke-linecap="round"/>
+              <g class="flame-wrap">
+                <g class="flame" style="animation-delay:-0.7s">
+                  <path d="M0 85 C -9 77 -9 65 0 55 C 9 65 9 77 0 85 Z" fill="#FF9F1C" opacity=".9"/>
+                  <path d="M0 85 C -4.5 79 -4.5 71 0 65 C 4.5 71 4.5 79 0 85 Z" fill="#FFF3B0"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- candle 3 (rose, centre) -->
+            <g class="candle" transform="translate(160 0)">
+              <rect x="-5" y="92" width="10" height="40" rx="3" fill="#D97A93"/>
+              <rect x="-5" y="100" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <rect x="-5" y="113" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <line x1="0" y1="93" x2="0" y2="85" stroke="#2D2623" stroke-width="2" stroke-linecap="round"/>
+              <g class="flame-wrap">
+                <g class="flame" style="animation-delay:-0.1s">
+                  <path d="M0 85 C -9 77 -9 65 0 55 C 9 65 9 77 0 85 Z" fill="#FF9F1C" opacity=".9"/>
+                  <path d="M0 85 C -4.5 79 -4.5 71 0 65 C 4.5 71 4.5 79 0 85 Z" fill="#FFF3B0"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- candle 4 (sage) -->
+            <g class="candle" transform="translate(188 0)">
+              <rect x="-5" y="92" width="10" height="40" rx="3" fill="#6E8B74"/>
+              <rect x="-5" y="100" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <rect x="-5" y="113" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <line x1="0" y1="93" x2="0" y2="85" stroke="#2D2623" stroke-width="2" stroke-linecap="round"/>
+              <g class="flame-wrap">
+                <g class="flame" style="animation-delay:-0.45s">
+                  <path d="M0 85 C -9 77 -9 65 0 55 C 9 65 9 77 0 85 Z" fill="#FF9F1C" opacity=".9"/>
+                  <path d="M0 85 C -4.5 79 -4.5 71 0 65 C 4.5 71 4.5 79 0 85 Z" fill="#FFF3B0"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- candle 5 (rose) -->
+            <g class="candle" transform="translate(216 0)">
+              <rect x="-5" y="92" width="10" height="40" rx="3" fill="#D97A93"/>
+              <rect x="-5" y="100" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <rect x="-5" y="113" width="10" height="3.5" fill="#FFFDF9" opacity=".8"/>
+              <line x1="0" y1="93" x2="0" y2="85" stroke="#2D2623" stroke-width="2" stroke-linecap="round"/>
+              <g class="flame-wrap">
+                <g class="flame" style="animation-delay:-0.9s">
+                  <path d="M0 85 C -9 77 -9 65 0 55 C 9 65 9 77 0 85 Z" fill="#FF9F1C" opacity=".9"/>
+                  <path d="M0 85 C -4.5 79 -4.5 71 0 65 C 4.5 71 4.5 79 0 85 Z" fill="#FFF3B0"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="blowBtn" type="button">Blow Out Candles</button>
+        <p class="hero__status" id="blowStatus" role="status" aria-live="polite">Tap the cake or press the button.</p>
+      </div>
+    </header>
+
+    <!-- ============================= LETTER + ENVELOPES ============================= -->
+    <section class="section" id="gifts" aria-labelledby="giftsTitle">
+      <div class="section__head">
+        <p class="section__kicker">From me to you</p>
+        <h2 class="section__title" id="giftsTitle">A note for your day</h2>
+        <p class="section__sub">Every word here is yours to keep. Tap any text to change it and make it your own.</p>
+      </div>
+
+      <article class="letter-card">
+        <span class="letter-card__tape" aria-hidden="true"></span>
+        <p class="letter-card__kicker">A birthday letter</p>
+        <h3 class="letter-card__title">Happy Birthday!</h3>
+        <p class="letter-card__text" contenteditable="true" spellcheck="false">Today is all about you. I hope the morning starts slow and sweet, the day brings small surprises, and the evening ends with your favorite song and a very big slice of cake.</p>
+        <p class="letter-card__text" contenteditable="true" spellcheck="false">You bring so much warmth to the people around you. This little page is only a tiny thank-you for that. Blow out your candles, open the envelopes, and replay the memories whenever you need a smile.</p>
+        <p class="letter-card__sign">Always cheering for you,<br><span contenteditable="true" spellcheck="false">— Me</span></p>
+      </article>
+    </section>
+
+    <section class="section" id="open-when" aria-labelledby="openWhenTitle">
+      <div class="section__head">
+        <p class="section__kicker">Little notes for later</p>
+        <h2 class="section__title" id="openWhenTitle">Open when…</h2>
+        <p class="section__sub">Four envelopes for four kinds of days. Tap one to open it.</p>
+      </div>
+
+      <div class="envelope-grid">
+        <article class="envelope" data-envelope>
+          <button class="envelope__toggle" type="button" aria-expanded="false" aria-controls="env-now">
+            <span class="envelope__art" aria-hidden="true">
+              <span class="envelope__letter"></span>
+              <span class="envelope__pocket"></span>
+              <span class="envelope__flap"></span>
+              <span class="envelope__seal">♥</span>
+              <span class="envelope__name">Open right now</span>
+            </span>
+            <span class="envelope__hint" data-hint>Tap to open</span>
+          </button>
+          <div class="envelope__drawer" id="env-now" aria-hidden="true">
+            <div class="envelope__body">
+              <p contenteditable="true" spellcheck="false">Stop and take one slow breath. Today the world is a little brighter because you were born. I hope this year is gentle with you, and that you get everything you have been quietly hoping for.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="envelope" data-envelope>
+          <button class="envelope__toggle" type="button" aria-expanded="false" aria-controls="env-laugh">
+            <span class="envelope__art" aria-hidden="true">
+              <span class="envelope__letter"></span>
+              <span class="envelope__pocket"></span>
+              <span class="envelope__flap"></span>
+              <span class="envelope__seal">♥</span>
+              <span class="envelope__name">Open when you need a laugh</span>
+            </span>
+            <span class="envelope__hint" data-hint>Tap to open</span>
+          </button>
+          <div class="envelope__drawer" id="env-laugh" aria-hidden="true">
+            <div class="envelope__body">
+              <p contenteditable="true" spellcheck="false">I hope today gives you at least three moments where you laugh so hard you cannot breathe. Joke of the day: What do you call a bee that cannot make up its mind? A maybe. Now go tell someone a terrible joke on my behalf.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="envelope" data-envelope>
+          <button class="envelope__toggle" type="button" aria-expanded="false" aria-controls="env-tough">
+            <span class="envelope__art" aria-hidden="true">
+              <span class="envelope__letter"></span>
+              <span class="envelope__pocket"></span>
+              <span class="envelope__flap"></span>
+              <span class="envelope__seal">♥</span>
+              <span class="envelope__name">Open on a tough day</span>
+            </span>
+            <span class="envelope__hint" data-hint>Tap to open</span>
+          </button>
+          <div class="envelope__drawer" id="env-tough" aria-hidden="true">
+            <div class="envelope__body">
+              <p contenteditable="true" spellcheck="false">If today feels heavy, you do not have to carry it alone. You are stronger than you feel and more loved than you know. Come back to this note whenever you need a soft place to land. I am one message away.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="envelope" data-envelope>
+          <button class="envelope__toggle" type="button" aria-expanded="false" aria-controls="env-adventure">
+            <span class="envelope__art" aria-hidden="true">
+              <span class="envelope__letter"></span>
+              <span class="envelope__pocket"></span>
+              <span class="envelope__flap"></span>
+              <span class="envelope__seal">♥</span>
+              <span class="envelope__name">Open on your next adventure</span>
+            </span>
+            <span class="envelope__hint" data-hint>Tap to open</span>
+          </button>
+          <div class="envelope__drawer" id="env-adventure" aria-hidden="true">
+            <div class="envelope__body">
+              <p contenteditable="true" spellcheck="false">New places, new stories, new favorite memories. I cannot wait to hear about everywhere you go. Save me a seat on the first adventure of the year, and take a hundred photos when you get there.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================= MEMORY GALLERY ============================= -->
+    <section class="section" id="memories" aria-labelledby="memoriesTitle">
+      <div class="section__head">
+        <p class="section__kicker">A few favorite moments</p>
+        <h2 class="section__title" id="memoriesTitle">Our little gallery</h2>
+        <p class="section__sub">Tap a photo to see it big. Tap a video to play it with sound.</p>
+      </div>
+
+      <h3 class="section__kicker" style="text-align:center; margin-bottom:12px;">Photos</h3>
+      <div class="photo-grid">
+        <figure class="polaroid" data-photo data-file="img1.jpg">
+          <button class="polaroid__btn" type="button" aria-label="Open photo: Golden hour">
+            <span class="media-frame">
+              <img class="media-img" data-src="./assets/image/img1.jpg" alt="Birthday memory 1" hidden>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🌷</span>
+                <span class="media-fallback__name">img1.jpg</span>
+                <span class="media-fallback__note">Photo not found locally</span>
+              </span>
+            </span>
+          </button>
+          <figcaption class="polaroid__caption" contenteditable="true" spellcheck="false">Golden hour</figcaption>
+        </figure>
+
+        <figure class="polaroid" data-photo data-file="img2.jpg">
+          <button class="polaroid__btn" type="button" aria-label="Open photo: That laugh">
+            <span class="media-frame">
+              <img class="media-img" data-src="./assets/image/img2.jpg" alt="Birthday memory 2" hidden>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🌸</span>
+                <span class="media-fallback__name">img2.jpg</span>
+                <span class="media-fallback__note">Photo not found locally</span>
+              </span>
+            </span>
+          </button>
+          <figcaption class="polaroid__caption" contenteditable="true" spellcheck="false">That laugh</figcaption>
+        </figure>
+
+        <figure class="polaroid" data-photo data-file="img3.jpg">
+          <button class="polaroid__btn" type="button" aria-label="Open photo: Little moments">
+            <span class="media-frame">
+              <img class="media-img" data-src="./assets/image/img3.jpg" alt="Birthday memory 3" hidden>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🌼</span>
+                <span class="media-fallback__name">img3.jpg</span>
+                <span class="media-fallback__note">Photo not found locally</span>
+              </span>
+            </span>
+          </button>
+          <figcaption class="polaroid__caption" contenteditable="true" spellcheck="false">Little moments</figcaption>
+        </figure>
+
+        <figure class="polaroid" data-photo data-file="img4.jpg">
+          <button class="polaroid__btn" type="button" aria-label="Open photo: Us, always">
+            <span class="media-frame">
+              <img class="media-img" data-src="./assets/image/img4.jpg" alt="Birthday memory 4" hidden>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">💐</span>
+                <span class="media-fallback__name">img4.jpg</span>
+                <span class="media-fallback__note">Photo not found locally</span>
+              </span>
+            </span>
+          </button>
+          <figcaption class="polaroid__caption" contenteditable="true" spellcheck="false">Us, always</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="section__kicker" style="text-align:center; margin:34px 0 12px;">Videos</h3>
+      <div class="video-grid">
+        <article class="video-card" data-video data-file="vid1.mp4" data-title="Clip 1 · Birthday wish">
+          <button class="video-card__btn" type="button" aria-label="Play video: Clip 1 · Birthday wish">
+            <span class="media-frame media-frame--video">
+              <video class="media-video" data-src="./assets/video/vid1.mp4" preload="metadata" playsinline muted hidden></video>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🎬</span>
+                <span class="media-fallback__name">vid1.mp4</span>
+                <span class="media-fallback__note">Video not found locally</span>
+              </span>
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-tag">vid1.mp4</span>
+            </span>
+          </button>
+          <h4 class="video-card__title">Clip 1 · Birthday wish</h4>
+        </article>
+
+        <article class="video-card" data-video data-file="vid2.mp4" data-title="Clip 2 · Dance break">
+          <button class="video-card__btn" type="button" aria-label="Play video: Clip 2 · Dance break">
+            <span class="media-frame media-frame--video">
+              <video class="media-video" data-src="./assets/video/vid2.mp4" preload="metadata" playsinline muted hidden></video>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🎬</span>
+                <span class="media-fallback__name">vid2.mp4</span>
+                <span class="media-fallback__note">Video not found locally</span>
+              </span>
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-tag">vid2.mp4</span>
+            </span>
+          </button>
+          <h4 class="video-card__title">Clip 2 · Dance break</h4>
+        </article>
+
+        <article class="video-card" data-video data-file="vid3.mp4" data-title="Clip 3 · Golden hour">
+          <button class="video-card__btn" type="button" aria-label="Play video: Clip 3 · Golden hour">
+            <span class="media-frame media-frame--video">
+              <video class="media-video" data-src="./assets/video/vid3.mp4" preload="metadata" playsinline muted hidden></video>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🎬</span>
+                <span class="media-fallback__name">vid3.mp4</span>
+                <span class="media-fallback__note">Video not found locally</span>
+              </span>
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-tag">vid3.mp4</span>
+            </span>
+          </button>
+          <h4 class="video-card__title">Clip 3 · Golden hour</h4>
+        </article>
+
+        <article class="video-card" data-video data-file="vid4.mp4" data-title="Clip 4 · Surprise!">
+          <button class="video-card__btn" type="button" aria-label="Play video: Clip 4 · Surprise!">
+            <span class="media-frame media-frame--video">
+              <video class="media-video" data-src="./assets/video/vid4.mp4" preload="metadata" playsinline muted hidden></video>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🎬</span>
+                <span class="media-fallback__name">vid4.mp4</span>
+                <span class="media-fallback__note">Video not found locally</span>
+              </span>
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-tag">vid4.mp4</span>
+            </span>
+          </button>
+          <h4 class="video-card__title">Clip 4 · Surprise!</h4>
+        </article>
+
+        <article class="video-card" data-video data-file="vid5.mp4" data-title="Clip 5 · Best day">
+          <button class="video-card__btn" type="button" aria-label="Play video: Clip 5 · Best day">
+            <span class="media-frame media-frame--video">
+              <video class="media-video" data-src="./assets/video/vid5.mp4" preload="metadata" playsinline muted hidden></video>
+              <span class="media-fallback" hidden>
+                <span class="media-fallback__icon" aria-hidden="true">🎬</span>
+                <span class="media-fallback__name">vid5.mp4</span>
+                <span class="media-fallback__note">Video not found locally</span>
+              </span>
+              <span class="video-play" aria-hidden="true">▶</span>
+              <span class="video-tag">vid5.mp4</span>
+            </span>
+          </button>
+          <h4 class="video-card__title">Clip 5 · Best day</h4>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================= GAME ENTRY ============================= -->
+    <section class="section" id="game" aria-labelledby="gameTitle">
+      <div class="section__head">
+        <p class="section__kicker">One more thing</p>
+        <h2 class="section__title" id="gameTitle">A tiny game, just for fun</h2>
+      </div>
+
+      <a class="game-card" href="./game.html" aria-label="Play Bee and Lily Escape">
+        <span class="game-card__art" aria-hidden="true">🐝</span>
+        <span class="game-card__body">
+          <span class="game-card__title">Play Bee &amp; Lily Escape</span>
+          <span class="game-card__text" style="display:block;">Guide a little bee through the lily stems and unlock sweet notes as you fly.</span>
+          <span class="game-card__meta">
+            <span class="badge badge--rose" id="bestBadge" hidden>Best score: <span id="bestBadgeValue">0</span></span>
+            <span class="badge">3 birthday unlocks</span>
+          </span>
+        </span>
+        <span class="game-card__arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <p class="footer-note">Made with love, lily petals and a little bit of confetti.</p>
+  </main>
+
+  <!-- ============================= FLOATING MUSIC PLAYER ============================= -->
+  <aside class="player" id="player" aria-label="Birthday music player">
+    <audio id="audio" preload="none"></audio>
+    <div class="player__inner">
+      <div class="player__meta">
+        <span class="player__note" aria-hidden="true">♪</span>
+        <div class="player__text">
+          <span class="player__title" id="trackTitle">Baby</span>
+          <span class="player__badge" id="trackBadge" role="status" hidden>Track unavailable locally</span>
+        </div>
+      </div>
+      <div class="player__controls">
+        <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous track">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+        </button>
+        <button class="icon-btn icon-btn--play" id="playBtn" type="button" aria-label="Play music">
+          <svg class="ico-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button class="icon-btn" id="nextBtn" type="button" aria-label="Next track">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+        </button>
+        <button class="pill-btn" id="loopBtn" type="button" aria-pressed="false" aria-label="Loop current track">Loop</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================= MODALS ============================= -->
+  <dialog class="modal" id="photoModal" aria-labelledby="photoModalTitle">
+    <div class="modal__card">
+      <div class="modal__head">
+        <h2 class="modal__title" id="photoModalTitle">Memory</h2>
+        <button class="modal__close" type="button" data-close aria-label="Close photo">✕</button>
+      </div>
+      <div class="media-frame media-frame--modal">
+        <img id="photoModalImg" alt="Birthday memory enlarged" hidden>
+        <div class="media-fallback" id="photoModalFallback" hidden>
+          <span class="media-fallback__icon" aria-hidden="true">🌷</span>
+          <span class="media-fallback__name" id="photoModalFile">img1.jpg</span>
+          <span class="media-fallback__note">Photo not found locally</span>
+        </div>
+      </div>
+      <p class="modal__caption" id="photoModalCaption"></p>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="videoModal" aria-labelledby="videoModalTitle">
+    <div class="modal__card">
+      <div class="modal__head">
+        <h2 class="modal__title" id="videoModalTitle">Video</h2>
+        <button class="modal__close" type="button" data-close aria-label="Close video">✕</button>
+      </div>
+      <div class="media-frame media-frame--modal">
+        <video id="modalVideo" controls playsinline preload="metadata" hidden></video>
+        <div class="media-fallback" id="videoModalFallback" hidden>
+          <span class="media-fallback__icon" aria-hidden="true">🎬</span>
+          <span class="media-fallback__name" id="videoModalFile">vid1.mp4</span>
+          <span class="media-fallback__note">Video not found locally</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p style="text-align:center; padding:16px;">This page uses JavaScript for the candles, music and gallery. Please enable JavaScript to see everything.</p>
+  </noscript>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
