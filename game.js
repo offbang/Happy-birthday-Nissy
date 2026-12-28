@@ -23,24 +23,24 @@
   var MILESTONES = [
     {
       score: 3,
-      id: 'note-sweet',
+      id: 'Birthday Note',
       kind: 'note',
-      title: 'Sweet Note Unlocked',
-      text: '"You make ordinary days feel like celebrations. I hope today feels like one."'
+      title: 'Birthday Note Unlocked',
+      text: '"3 points. You\'re officially better at this than the laptop thief was at hiding it. Keep going."'
     },
     {
       score: 7,
       id: 'coupon-vip',
       kind: 'coupon',
       title: 'VIP Coupon Unlocked',
-      text: 'One free wish. Any size, any time. Redeem with a hug.'
+      text: 'One free wish. Any size, any time. Redeem with anything a chapo, or a walk with Nico. No expiry.'
     },
     {
       score: 12,
       id: 'note-forever',
       kind: 'note',
       title: 'Secret Note Unlocked',
-      text: '"Whatever this year brings, I am so glad I get to cheer for you."'
+      text: '"You beat the game. Now go be a certified adventurer walks, runs, whatever. The world is waiting. And so is Nico"'
     }
   ];
 
